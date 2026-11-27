@@ -6,6 +6,7 @@ import {
   validate as validateOrganization,
   createOne as createOrganization,
 } from "../../data/organization";
+
 import useNotifications from "../../hooks/useNotifications/useNotifications";
 
 export default function OrganizationCreate() {
@@ -59,6 +60,7 @@ export default function OrganizationCreate() {
   const handleFormSubmit = React.useCallback(async () => {
     const { issues } = validateOrganization(formValues);
     console.log("issues", issues);
+    console.log("formValues", formValues);
     if (issues && issues.length > 0) {
       setFormErrors(
         Object.fromEntries(

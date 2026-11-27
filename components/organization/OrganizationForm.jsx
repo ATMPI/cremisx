@@ -14,6 +14,8 @@ import TextField from "@mui/material/TextField";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import { useNavigate } from "react-router";
 
+import AddressSelect from "../utilities/AddressSelect";
+
 export default function OrganizationForm({
   formState,
   onSubmit,
@@ -32,13 +34,6 @@ export default function OrganizationForm({
   const formErrors = formState.errors;
   const navigate = useNavigate();
   const [isSubmitting, setIsSubmitting] = React.useState(false);
-
-  // const handleFieldNumberChange = React.useCallback(
-  //   (e) => {
-  //     onFieldChange(e.target.name, Number(e.target.value));
-  //   },
-  //   [onFieldChange]
-  // );
 
   const handleCheckboxFieldChange = React.useCallback(
     (e, checked) => {
@@ -65,6 +60,8 @@ export default function OrganizationForm({
       onReset(formValues);
     }
   }, [formValues, onReset]);
+
+  console.log("formSate", formValues);
 
   const handleBack = React.useCallback(() => {
     navigate(backButtonPath ?? "/organization");
@@ -137,7 +134,19 @@ export default function OrganizationForm({
               helperText={formErrors.person ?? " "}
             />
           </Grid>
-          <Grid>
+
+          <Grid size={{ xs: 12, sm: 3 }} sx={{ display: "flex" }}>
+            <TextField
+              value={formValues.postal ?? ""}
+              name="postal"
+              label="Postal Code"
+              onChange={handleFieldTextChange}
+              fullWidth
+              error={!!formErrors.postal}
+              helperText={formErrors.postal ?? " "}
+            />
+          </Grid>
+          <Grid size={{ xs: 12, sm: 3 }} sx={{ display: "flex" }}>
             <FormControl>
               <FormControlLabel
                 name="isMainBranch"
@@ -154,6 +163,7 @@ export default function OrganizationForm({
               </FormControlLabel>
             </FormControl>
           </Grid>
+          <AddressSelect onFieldChange={onFieldChange} />
         </Grid>
       </FormGroup>
       <Stack
